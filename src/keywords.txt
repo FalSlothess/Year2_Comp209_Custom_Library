@@ -1,0 +1,10 @@
+Menu	KEYWORD1
+MenuNode	KEYWORD1
+addItem	KEYWORD2
+addFolder	KEYWORD2
+getRoot	KEYWORD2
+moveUp	KEYWORD2
+moveDown	KEYWORD2
+interact	KEYWORD2
+goBack	KEYWORD2
+begin	KEYWORD2
