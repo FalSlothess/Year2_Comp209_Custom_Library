@@ -69,11 +69,26 @@ uint8_t Menu::getVisibleChildCount() {
 void Menu::render() {
     lcd.clear();
     uint8_t childIdx = nodes[currentFolder].firstChild;
-    uint8_t maxDisplay = min(visibleRows, getVisibleChildCount());
-    for (uint8_t i = 0; i < maxDisplay; i++) {
-        if (childIdx == 0xFF) break;
-        renderRow(i, childIdx);
+
+    // Skip children that are above the scrollOffset
+    for (uint8_t skip = 0; skip < scrollOffset && childIdx != 0xFF; skip++) {
         childIdx = nodes[childIdx].nextSibling;
+    }
+
+    // Draw visible rows
+    for (uint8_t row = 0; row < visibleRows && childIdx != 0xFF; row++) {
+        renderRow(row, childIdx);
+        childIdx = nodes[childIdx].nextSibling;
+    }
+
+    // Optional: Draw "Back" as last row if folder has parent
+    if (nodes[currentFolder].parentIndex != 0xFF) {
+        if (scrollOffset + visibleRows - 1 == visibleRows - 1) {
+            lcd.setCursor(0, visibleRows - 1);
+            if (selectedIndex == getVisibleChildCount() - 1) lcd.print(">");
+            else lcd.print(" ");
+            lcd.print("Back");
+        }
     }
 }
 
@@ -86,13 +101,30 @@ void Menu::drawStatus(const char* message, uint16_t duration) {
 }
 
 void Menu::moveUp() {
-    if (selectedIndex > 0) selectedIndex--;
-    render();
+    if (selectedIndex > 0) {
+        selectedIndex--;
+
+        // Adjust scrollOffset if selected item is above visible window
+        if (selectedIndex < scrollOffset) {
+            scrollOffset = selectedIndex;
+        }
+
+        render(); // Partial redraw could be implemented here later
+    }
 }
 
 void Menu::moveDown() {
-    if (selectedIndex < getVisibleChildCount() - 1) selectedIndex++;
-    render();
+    uint8_t maxItems = getVisibleChildCount();
+    if (selectedIndex < maxItems - 1) {
+        selectedIndex++;
+
+        // Adjust scrollOffset if selected item is below visible window
+        if (selectedIndex >= scrollOffset + visibleRows) {
+            scrollOffset = selectedIndex - visibleRows + 1;
+        }
+
+        render(); // Partial redraw could be implemented here later
+    }
 }
 
 void Menu::goBack() {
