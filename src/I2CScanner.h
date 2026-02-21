@@ -4,7 +4,7 @@
 
 #ifndef I2C_LCD_LIBRARY_I2CSCANNER_H
 #define I2C_LCD_LIBRARY_I2CSCANNER_H
-#include <cstdint>
+
 #endif //I2C_LCD_LIBRARY_I2CSCANNER_H
 
 #pragma once

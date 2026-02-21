@@ -3,7 +3,7 @@
 //
 #ifndef I2C_LCD_LIBRARY_MENUNODE_H
 #define I2C_LCD_LIBRARY_MENUNODE_H
-#include <cstdint>
+
 #endif //I2C_LCD_LIBRARY_MENUNODE_H
 
 #pragma once
