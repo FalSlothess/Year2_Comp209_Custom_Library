@@ -4,7 +4,6 @@
 
 #include "Menu.h"
 
-#include <cstring>
 
 Menu::Menu() : nodeCount(0), currentFolder(0), selectedIndex(0), scrollOffset(0), lcd(0x27, 20, 4), visibleRows(4), cols(20) {
     // Initialize root node
